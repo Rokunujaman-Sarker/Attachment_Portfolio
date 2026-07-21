@@ -1,5 +1,5 @@
-import { HomeView } from "@/views/home/home-view";
+import { HeroSection } from "@/views/home/hero-section";
 
 export default function HomePage() {
-  return <HomeView />;
+  return <HeroSection />;
 }
