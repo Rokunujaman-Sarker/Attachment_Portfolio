@@ -1,4 +1,5 @@
 import { HeroSection } from "@/views/home/hero-section";
+import { personalData } from "@/lib/data/personal-data";
 
 export function HomeView() {
   return (
@@ -63,7 +64,7 @@ export function HomeView() {
       {/* ── EXPERIENCE SECTION ── */}
       <section id="experience" className="scroll-mt-28 mt-6 rounded-[2rem] border border-border/60 bg-background p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Experience</p>
-        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Where I've worked</h2>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Where I&apos;ve worked</h2>
 
         <div className="mt-6 flex flex-col gap-6">
           {/* Robticks */}
@@ -236,14 +237,14 @@ export function HomeView() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Contact</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Get in touch</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Based in <strong className="text-foreground">Chirirbander, Dinajpur, Bangladesh</strong>. Feel free to reach out via phone or any of the platforms below.
+          Based in <strong className="text-foreground">{personalData.location}</strong>. Feel free to reach out via phone or any of the platforms below.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
           {/* Gmail */}
           <a
-            href="mailto:rokunujamansarker@gmail.com"
+            href={`mailto:${personalData.email}`}
             className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
@@ -251,13 +252,13 @@ export function HomeView() {
             </span>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Gmail</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground truncate">rokunujamansarker@gmail.com</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground truncate">{personalData.email}</p>
             </div>
           </a>
 
           {/* Phone */}
           <a
-            href="tel:+8801405190452"
+            href={`tel:${personalData.phoneE164}`}
             className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
@@ -265,13 +266,13 @@ export function HomeView() {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Phone</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground">+880 1405-190452</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">{personalData.phoneFormatted}</p>
             </div>
           </a>
 
           {/* WhatsApp */}
           <a
-            href="https://wa.me/8801405190452"
+            href={personalData.social.whatsApp}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
@@ -281,7 +282,7 @@ export function HomeView() {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">WhatsApp</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground">+880 1405-190452</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">{personalData.phoneFormatted}</p>
             </div>
           </a>
 
@@ -292,13 +293,13 @@ export function HomeView() {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Hometown</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground">Chirirbander, Dinajpur</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">{personalData.location}</p>
             </div>
           </div>
 
           {/* LinkedIn */}
           <a
-            href="https://linkedin.com/in/your-username"
+            href={personalData.social.linkedIn}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
@@ -306,13 +307,13 @@ export function HomeView() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground font-bold text-xs">in</span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">LinkedIn</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground">your-username</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">md-rokunujaman-sarker</p>
             </div>
           </a>
 
           {/* Facebook */}
           <a
-            href="https://facebook.com/your-username"
+            href={personalData.social.facebook}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
@@ -320,13 +321,13 @@ export function HomeView() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground font-bold text-sm">f</span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Facebook</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground">your-username</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">rokunujaman14</p>
             </div>
           </a>
 
           {/* GitHub */}
           <a
-            href="https://github.com/your-username"
+            href={personalData.social.github}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
@@ -334,7 +335,21 @@ export function HomeView() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground font-bold text-sm">⌥</span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">GitHub</p>
-              <p className="mt-0.5 text-sm font-medium text-foreground">your-username</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">Rokunujaman-Sarker</p>
+            </div>
+          </a>
+
+          {/* Instagram */}
+          <a
+            href={personalData.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background p-4 shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/30"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground font-bold text-sm">📷</span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Instagram</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">rokunujaman</p>
             </div>
           </a>
 

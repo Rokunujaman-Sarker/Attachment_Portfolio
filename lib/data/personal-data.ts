@@ -1,0 +1,25 @@
+export const personalData = {
+  fullName: "Md. Rokunujaman Sarker",
+  firstName: "Rokunujaman",
+  lastName: "Sarker",
+  nickname: "Rokon",
+  post: "Full Stack Developer",
+  headings: ["Full Stack Developer", "Software Engineer", "Competitive Programming"],
+  postDescription:
+    "Final-year CSE student at BAUST University, passionate about backend development and competitive programming.",
+  email: "rokunujamansarker@gmail.com",
+  phone: "+880 1405190452",
+  phoneFormatted: "+880 1405-190452",
+  phoneE164: "+8801405190452",
+  location: "Chirirbander, Dinajpur, Bangladesh",
+  university: "Bangladesh Army University of Science & Technology (BAUST), Saidpur",
+  degree: "B.Sc.Engg in Computer Science & Engineering (Completed)",
+  profileImage: "/Rokunujaman( 45 ).png",
+  social: {
+    facebook: "https://www.facebook.com/rokunujaman14",
+    instagram: "https://www.instagram.com/rokunujaman/",
+    linkedIn: "https://www.linkedin.com/in/md-rokunujaman-sarker-7bb768337",
+    github: "https://github.com/Rokunujaman-Sarker",
+    whatsApp: "https://wa.me/8801405190452",
+  },
+} as const;
