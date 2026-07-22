@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./container";
+import { personalData } from "@/lib/data/personal-data";
 
 export function Footer() {
   return (
@@ -41,7 +42,11 @@ export function Footer() {
             {/* ELSEWHERE */}
             <div className="flex flex-col gap-4 col-span-2 md:col-span-1 mt-2 md:mt-0">
               <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">Elsewhere</h3>
-              <p className="text-sm leading-relaxed text-zinc-500">Social links are blank for now.</p>
+              <Link href={personalData.social.facebook} target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-white transition-colors">Facebook</Link>
+              <Link href={personalData.social.instagram} target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-white transition-colors">Instagram</Link>
+              <Link href={personalData.social.whatsApp} target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-white transition-colors">WhatsApp</Link>
+              <Link href={personalData.social.linkedIn} target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-white transition-colors">LinkedIn</Link>
+              <Link href={personalData.social.github} target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-white transition-colors">GitHub</Link>
             </div>
           </div>
         </div>
