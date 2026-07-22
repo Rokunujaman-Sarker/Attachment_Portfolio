@@ -26,13 +26,16 @@ export function Header() {
       const scrollPos = window.scrollY + window.innerHeight * 0.4;
 
       let currentActive = navLinks[0].name;
+
       for (const link of navLinks) {
         const id = link.sectionId ?? link.name.toLowerCase();
         const el = document.getElementById(id);
+
         if (el && el.offsetTop <= scrollPos) {
           currentActive = link.name;
         }
       }
+
       setActiveLink(currentActive);
     };
 

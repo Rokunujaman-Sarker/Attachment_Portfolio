@@ -43,6 +43,7 @@ export async function POST(req: Request) {
         await transporter.sendMail(mailOptions);
       } catch (emailError) {
         console.error("Error sending email:", emailError);
+
         // Continue even if email fails, so we can still try to save to Google Sheets
       }
     }
@@ -57,6 +58,7 @@ export async function POST(req: Request) {
         });
 
         const doc = new GoogleSpreadsheet(process.env.GOOGLE_SHEET_ID, serviceAccountAuth);
+
         await doc.loadInfo(); 
         const sheet = doc.sheetsByIndex[0]; // Gets the first tab
         
@@ -77,7 +79,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error: any) {
     console.error("Error in contact API:", error);
-    return NextResponse.json(
+    
+return NextResponse.json(
       { error: error.message || "Failed to process request." },
       { status: 500 }
     );

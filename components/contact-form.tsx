@@ -15,6 +15,7 @@ export function ContactForm() {
     setSuccess(false);
 
     const formData = new FormData(e.currentTarget);
+
     const data = {
       name: formData.get("name"),
       email: formData.get("email"),
@@ -77,33 +78,14 @@ export function ContactForm() {
         <label htmlFor="subject" className="text-xs font-semibold text-foreground">
           Subject
         </label>
-        <div className="relative">
-          <select
-            id="subject"
-            name="subject"
-            required
-            defaultValue=""
-            className="w-full appearance-none rounded-xl border border-border/60 bg-transparent px-4 py-3 text-sm text-foreground focus:border-foreground/30 focus:outline-none focus:ring-0 [&:invalid]:text-muted-foreground"
-          >
-            <option value="" disabled hidden>
-              Select subject
-            </option>
-            <option value="Internship" className="text-foreground bg-background">Internship</option>
-            <option value="Part-time Backend Role" className="text-foreground bg-background">Part-time Backend Role</option>
-            <option value="Freelance Work" className="text-foreground bg-background">Freelance Work</option>
-            <option value="Other" className="text-foreground bg-background">Other</option>
-          </select>
-          <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center">
-            <svg
-              className="h-4 w-4 text-muted-foreground"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
-        </div>
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          required
+          placeholder="Enter subject"
+          className="rounded-xl border border-border/60 bg-transparent px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground/30 focus:outline-none focus:ring-0"
+        />
       </div>
 
       <div className="flex flex-col gap-2">
